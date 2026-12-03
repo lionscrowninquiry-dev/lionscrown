@@ -531,6 +531,16 @@ details{border-top:1px solid var(--line);padding:18px 0}summary{font-size:14px;f
 .example strong{display:block;font-size:1.55rem;color:var(--navy)}
 .section .action{margin-top:10px} .section .action + .action{margin-inline-start:8px}
 @media(max-width:560px){.example{grid-template-columns:1fr}.section .action + .action{margin-inline-start:0}}
+.mock{background:#f3f7fc;border:1px solid #d9e3f0;border-radius:10px;padding:clamp(12px,3vw,22px);color:#092048}
+.mock figcaption{margin:0 0 12px;font-weight:bold;color:#20466e}
+.mock h3{margin:0 0 10px!important}
+.mock table{width:100%;border-collapse:collapse;background:#fff;font-size:clamp(11px,2.7vw,14px)}
+.mock th,.mock td{padding:7px;text-align:left;border-bottom:1px solid #d9e3f0}
+.mock th{background:#e5edf8}
+.mock-zone{max-width:235px;aspect-ratio:1;position:relative;background:linear-gradient(#d9e4f2 1px,transparent 1px) 0 0/20% 20%,linear-gradient(90deg,#d9e4f2 1px,transparent 1px) 0 0/20% 20%,white;border:1px solid #d9e4f2;margin:12px 0}
+.mock-zone::before{content:"";position:absolute;inset:20%;border:2px solid #092048}
+.mock-zone span{position:absolute;display:grid;place-items:center;width:25px;height:25px;transform:translate(-50%,50%);border-radius:50%;background:#2166aa;color:white;font-weight:bold;font-size:12px}
+.mock-zone span:nth-child(2){background:#566b85}.mock-zone span:nth-child(3){background:#087967}
 </style>
 </head>
 <body>
@@ -562,17 +572,22 @@ details{border-top:1px solid var(--line);padding:18px 0}summary{font-size:14px;f
   <section class="section" id="game">
     <div class="section-heading"><div class="section-number">01</div><div class="section-title"><small>GAME REPLAY</small><h2>試合の流れを、一球ずつ振り返る</h2></div></div>
     <p>試合結果から気になる打席を選ぶと、球種、球速、判定、投球コースを順番に確認できます。球種や球速は両チームを分けて見ることができ、同じ試合で相手とどう攻め方が違ったかも見比べられます。</p>
-    <a class="action" href="https://lionscrown.weblike.jp/wordpress/schedule/?lc_game_date=2026-05-02&amp;lc_game_team=1">5月2日 ロッテ戦の一球記録を見る ↗</a>
+    <figure class="mock">
+      <figcaption>一球記録の画面見本（サンプルデータ）</figcaption>
+      <h3>7回裏　走者一塁</h3>
+      <table><thead><tr><th scope="col">投球</th><th scope="col">球種</th><th scope="col">球速</th><th scope="col">判定</th></tr></thead>
+      <tbody><tr><td>1</td><td>ストレート</td><td>146 km/h</td><td>見逃し</td></tr><tr><td>2</td><td>スライダー</td><td>132 km/h</td><td>ボール</td></tr><tr><td>3</td><td>フォーク</td><td>135 km/h</td><td>空振り</td></tr></tbody></table>
+    </figure>
   </section>
   <section class="section" id="matchup">
     <div class="section-heading"><div class="section-number">02</div><div class="section-title"><small>PLAYER MATCHUPS</small><h2>相性の数字から、打席の中身へ</h2></div></div>
     <p>打者は相手投手ごとの打率、投手は相手打者ごとの被打率を確認できます。対戦ランキングでは打数と安打数を併記し、「配球を見る」から球種・コースの内訳に進めます。</p>
     <div class="highlight">
-      <strong>例　小島大河選手 対 田中晴也投手</strong>
-      <div class="example"><div><strong>6打数</strong>対象の打数</div><div><strong>2安打</strong>直球とフォークで各1本</div><div><strong>.333</strong>収録試合での対戦打率</div></div>
+      <strong>対戦成績の画面見本（架空の選手・サンプルデータ）</strong>
+      <div class="example"><div><strong>8打数</strong>対象の打数</div><div><strong>3安打</strong>直球で2本、フォークで1本</div><div><strong>.375</strong>打者Aの投手Bに対する打率</div></div>
       <p class="note">対戦成績は収録試合の集計です。対戦が少ないときは、率と打数を合わせてご覧ください。</p>
     </div>
-    <a class="action" href="https://lionscrown.weblike.jp/wordpress/players/?player=2025_lions_001">小島大河選手の対戦成績を見る ↗</a>
+
   </section>
   <section class="section" id="pitch">
     <div class="section-heading"><div class="section-number">03</div><div class="section-title"><small>PITCH ANALYSIS</small><h2>同じ状況でも、配球は変わるか</h2></div></div>
@@ -583,12 +598,17 @@ details{border-top:1px solid var(--line);padding:18px 0}summary{font-size:14px;f
       <article class="feature"><h3>バッテリーごとの配球</h3><p>投手と捕手の組み合わせを絞り、カウントや走者状況ごとの球種の使い方を見比べられます。</p></article>
       <article class="feature"><h3>投手の対球団成績</h3><p>被打率、防御率、勝敗、ホールド、セーブを球団別に確認できます。他球団投手では対西武の成績を掲載します。</p></article>
     </div>
-    <a class="action" href="https://lionscrown.weblike.jp/wordpress/players/?opponent=2020_fighters_001">伊藤大海選手の対西武分析を見る ↗</a>
+    <figure class="mock">
+      <figcaption>投球コース分析の画面見本（サンプルデータ）</figcaption>
+      <h3>右打者・走者一塁</h3>
+      <div class="mock-zone" role="img" aria-label="捕手側から見た投球図。1球目は中央、2球目は右下の枠外、3球目は左下寄り。"><span style="left:48%;bottom:53%">1</span><span style="left:87%;bottom:16%">2</span><span style="left:30%;bottom:24%">3</span></div>
+      <p class="note">太枠はストライクゾーン。数字は投球順です。</p>
+    </figure>
   </section>
   <section class="section" id="schedule">
     <div class="section-heading"><div class="section-number">04</div><div class="section-title"><small>ROAD TO OPENING</small><h2>2027年3月1日の公開に向けて</h2></div></div>
     <div class="date-box"><small>NEW SITE OPENING</small><strong>2027.03.01</strong><p>MONDAY / 公開予定</p></div>
-    <p>今回紹介したページは、現行のL-crownでご覧いただけます。新サイトの正式な提供内容やURLは、準備が整い次第、このプロジェクトページでお知らせします。</p>
+    <p>掲載した画面は、機能の使い方を示す見本です。新サイトの正式な提供内容やURLは、準備が整い次第、このプロジェクトページでお知らせします。</p>
     <a class="action" href="./announcement.html">情報解禁 第2弾を見る →</a>
   </section>
   <section class="future"><small>L-CROWN / NEXT PROJECT</small><h2>次の一球を、<br>待つ時間まで楽しく。</h2><p>試合を見返し、対戦を調べる。<br>見つけた傾向を、次の観戦の楽しみに。</p><a class="action" href="./index.html#news">最新のお知らせを見る</a></section>
