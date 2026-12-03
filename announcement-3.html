@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<meta name="description" content="一球速報、選手同士の対戦成績、配球分析をつないだ新しい観戦体験を紹介します。">
+<link rel="icon" href="./lc-icon.jpg">
+<title>一球から、対戦の理由を読み解く。 | 情報解禁 第3弾</title>
+<style>
+/* =========================
+   L-crown NEXT PROJECT
+========================= */
+
+:root {
+  --navy: #071a35;
+  --navy2: #102b50;
+  --blue: #2466ad;
+  --light-blue: #eaf2fa;
+  --white: #ffffff;
+  --text: #202c3b;
+  --gray: #718096;
+  --line: #dce4ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #f7f9fc;
+  font-family:
+    "Noto Sans JP",
+    "Yu Gothic",
+    "Meiryo",
+    sans-serif;
+  line-height: 1.9;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* HEADER */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 68px;
+  background: rgba(7, 26, 53, 0.97);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  box-shadow: 0 2px 12px rgba(0,0,0,.12);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  font-size: 10px;
+  color: #9bbde3;
+  display: block;
+  line-height: 1;
+  letter-spacing: 3px;
+}
+
+.header-link {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #d9e8f8;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 540px;
+  padding: 100px 20px 90px;
+  background:
+    radial-gradient(circle at 80% 20%, #204b7c 0%, transparent 38%),
+    linear-gradient(135deg, #071a35, #102e54 65%, #071a35);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "L";
+  position: absolute;
+  right: -30px;
+  bottom: -180px;
+  font-size: 580px;
+  font-weight: 900;
+  color: rgba(255,255,255,.025);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #a9c9ec;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 65px);
+  line-height: 1.3;
+  letter-spacing: 2px;
+  margin: 35px 0 15px;
+}
+
+.hero-catch {
+  font-size: clamp(15px, 2.5vw, 22px);
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+.hero-description {
+  margin: 30px auto;
+  color: #d4e0ed;
+  font-size: 14px;
+  max-width: 620px;
+}
+
+.release-date {
+  margin: 45px auto 0;
+  padding: 20px;
+  max-width: 360px;
+  border-top: 1px solid rgba(255,255,255,.35);
+  border-bottom: 1px solid rgba(255,255,255,.35);
+}
+
+.release-date small {
+  display: block;
+  color: #b9d2ed;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.release-date strong {
+  display: block;
+  font-size: clamp(32px, 5vw, 43px);
+  letter-spacing: 3px;
+  line-height: 1.5;
+}
+
+.release-date p {
+  font-size: 11px;
+  color: #c5d8ec;
+  margin: 0;
+}
+
+/* NAVIGATION */
+
+.page-nav {
+  background: white;
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-nav-inner {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.page-nav a {
+  font-size: 12px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  transition: .2s;
+}
+
+.page-nav a:hover {
+  color: white;
+  background: var(--navy);
+}
+
+/* MAIN */
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 65px 22px 90px;
+}
+
+.intro {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 65px;
+}
+
+.intro-label {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.intro h2 {
+  font-size: 25px;
+  color: var(--navy);
+  margin: 10px 0 25px;
+}
+
+.intro p {
+  font-size: 14px;
+  color: #566477;
+  text-align: left;
+}
+
+/* SECTION */
+
+.section {
+  margin: 0 0 55px;
+  padding: 35px 38px;
+  background: white;
+  border: 1px solid #e7ecf2;
+  box-shadow: 0 5px 20px rgba(20,50,80,.035);
+  border-radius: 5px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+}
+
+.section-number {
+  color: var(--blue);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.section-title small {
+  display: block;
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.section-title h2 {
+  color: var(--navy);
+  font-size: 21px;
+  margin: 0;
+}
+
+.section p {
+  font-size: 14px;
+  margin: 15px 0;
+}
+
+.section h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 30px 0 12px;
+}
+
+.highlight {
+  background: var(--light-blue);
+  border-left: 4px solid var(--blue);
+  padding: 20px 24px;
+  margin: 25px 0;
+}
+
+.highlight strong {
+  color: var(--navy);
+}
+
+/* DATE BOX */
+
+.date-box {
+  text-align: center;
+  background: linear-gradient(135deg, #0a2242, #194878);
+  color: white;
+  padding: 35px 15px;
+  margin: 25px 0;
+  border-radius: 4px;
+}
+
+.date-box small {
+  display: block;
+  color: #bdd5ef;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.date-box strong {
+  display: block;
+  font-size: clamp(30px, 6vw, 46px);
+  letter-spacing: 3px;
+  margin: 8px 0;
+}
+
+.date-box p {
+  color: #d6e5f4;
+  font-size: 11px;
+  margin: 0;
+}
+
+/* IDEA */
+
+.idea-lead {
+  color: var(--navy);
+  font-size: clamp(22px, 4vw, 32px) !important;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 2px;
+  margin: 35px 0 !important;
+}
+
+.subsection {
+  padding: 15px 0 25px;
+  border-bottom: 1px solid var(--line);
+}
+
+.subsection:last-child {
+  border-bottom: none;
+}
+
+.subsection h3 {
+  margin-top: 10px;
+}
+
+.subsection-label {
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+/* NOTICE */
+
+.notice {
+  background: #f1f5fa;
+  border: 1px solid #dce5ef;
+  padding: 18px 22px;
+  margin-top: 25px;
+  font-size: 12px;
+  color: #526176;
+}
+
+/* FUTURE */
+
+.future {
+  background: linear-gradient(135deg, #071a35, #163b65);
+  color: white;
+  padding: 55px 30px;
+  text-align: center;
+  border-radius: 5px;
+  margin-top: 70px;
+}
+
+.future small {
+  color: #a9c9ec;
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+.future h2 {
+  font-size: 26px;
+  margin: 18px 0;
+}
+
+.future p {
+  font-size: 13px;
+  color: #d5e2ef;
+  max-width: 620px;
+  margin: 15px auto;
+}
+
+.future-catch {
+  margin-top: 35px !important;
+  font-size: 19px !important;
+  font-weight: bold;
+  letter-spacing: 2px;
+  line-height: 2;
+  color: white !important;
+}
+
+/* FOOTER */
+
+footer {
+  background: #06152b;
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.footer-logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+footer p {
+  font-size: 10px;
+  color: #a8bad0;
+  letter-spacing: 1px;
+}
+
+footer .copyright {
+  margin-top: 30px;
+  color: #74879e;
+}
+
+/* TOP BUTTON */
+
+#topButton {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+  z-index: 50;
+}
+
+#topButton.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .header {
+    padding: 0 18px;
+  }
+
+  .hero {
+    min-height: 490px;
+    padding: 80px 18px;
+  }
+
+  .hero::before {
+    font-size: 350px;
+    bottom: -100px;
+  }
+
+  main {
+    padding: 45px 14px 65px;
+  }
+
+  .section {
+    padding: 25px 20px;
+    margin-bottom: 30px;
+  }
+
+  .section-heading {
+    gap: 12px;
+  }
+
+  .section-number {
+    font-size: 27px;
+  }
+
+  .section-title h2 {
+    font-size: 18px;
+  }
+
+  .page-nav-inner {
+    gap: 7px;
+  }
+
+  .page-nav a {
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+
+  .future {
+    padding: 40px 20px;
+  }
+}
+
+.skip{position:absolute;left:12px;top:-80px;background:white;padding:12px;z-index:200}.skip:focus{top:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c49c49;outline-offset:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.stat{padding:22px 15px;background:var(--light-blue);border-top:3px solid var(--blue)}
+.stat strong{display:block;color:var(--navy);font-size:36px;line-height:1.3}.stat span{font-size:12px}.stat small{display:block;color:#526176;font-size:11px}
+.bar-list{margin:25px 0}.bar-row{margin:20px 0}.bar-label{display:flex;justify-content:space-between;gap:16px;font-size:13px}.bar-track{height:8px;background:#eaf0f7;margin-top:8px}.bar-fill{height:100%;background:linear-gradient(90deg,#2466ad,#7ca7d5)}
+.note{font-size:12px!important;color:#526176}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:25px 0}.feature{border:1px solid var(--line);padding:22px}.feature h3{margin:12px 0!important}.tag{display:inline-block;font-size:10px;font-weight:bold;letter-spacing:.08em;padding:3px 9px;color:#1c527f;background:#eaf2fa}.tag.plan{color:#68511e;background:#f6efdf}
+figure{margin:28px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:11px;color:#526176;margin-top:10px}.preview-label{font-size:11px;letter-spacing:.15em;color:var(--blue);margin-bottom:10px}
+.timeline{border-left:2px solid #c9d9eb;padding-left:22px}.timeline h3{margin-top:22px}.action{display:inline-block;padding:12px 24px;background:var(--blue);color:white;font-size:13px;font-weight:bold;border-radius:3px}.future .action{background:white;color:var(--navy);margin-top:16px}
+details{border-top:1px solid var(--line);padding:18px 0}summary{font-size:14px;font-weight:bold;cursor:pointer}.header-link{max-width:55%;text-align:right}.hero h1{font-size:clamp(30px,5vw,48px)}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.stat{display:grid;grid-template-columns:110px 1fr;align-items:center}.stat small{grid-column:2}.feature-grid{grid-template-columns:1fr}.header-link{font-size:10px}.bar-label{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.example{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.example div{padding:14px;background:var(--light-blue);border-top:3px solid var(--blue)}
+.example strong{display:block;font-size:1.55rem;color:var(--navy)}
+.section .action{margin-top:10px} .section .action + .action{margin-inline-start:8px}
+@media(max-width:560px){.example{grid-template-columns:1fr}.section .action + .action{margin-inline-start:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="header">
+  <a href="./index.html" class="logo">L-crown<span>NEXT PROJECT</span></a>
+  <a href="./index.html#news" class="header-link">プロジェクトトップへ ↗</a>
+</header>
+<section class="hero" id="opening">
+  <div class="hero-content">
+    <div class="eyebrow">L-crown — INFORMATION RELEASE / 03</div>
+    <h1>一球から、<br>対戦の理由を読み解く。</h1>
+    <div class="hero-catch">試合から、選手へ。<br>対戦成績から、配球へ。</div>
+    <p class="hero-description">気になった一球を振り返り、<br>次の対戦の見どころを探せるように。</p>
+    <div class="release-date"><small>OPENING SCHEDULE</small><strong>2027.03.01</strong><p>新サイト公開予定 / 日程・内容は変更の場合があります</p></div>
+  </div>
+</section>
+<nav class="page-nav" aria-label="このページの内容">
+  <div class="page-nav-inner">
+    <a href="#game">試合を振り返る</a><a href="#matchup">相性を調べる</a><a href="#pitch">配球を読む</a><a href="#schedule">公開に向けて</a>
+  </div>
+</nav>
+<main id="main">
+  <div class="intro">
+    <div class="intro-label">INFORMATION RELEASE / 03</div>
+    <h2>次の対戦を、もう少し深く楽しむ。</h2>
+    <p>「あの打席は、どう攻めたのか」「この投手からは、どんな球を打っているのか」。第3弾では、試合ページと選手ページを行き来して、観戦中に浮かんだ疑問を調べる方法を紹介します。</p>
+  </div>
+  <section class="section" id="game">
+    <div class="section-heading"><div class="section-number">01</div><div class="section-title"><small>GAME REPLAY</small><h2>試合の流れを、一球ずつ振り返る</h2></div></div>
+    <p>試合結果から気になる打席を選ぶと、球種、球速、判定、投球コースを順番に確認できます。球種や球速は両チームを分けて見ることができ、同じ試合で相手とどう攻め方が違ったかも見比べられます。</p>
+    <a class="action" href="https://lionscrown.weblike.jp/wordpress/schedule/?lc_game_date=2026-05-02&amp;lc_game_team=1">5月2日 ロッテ戦の一球記録を見る ↗</a>
+  </section>
+  <section class="section" id="matchup">
+    <div class="section-heading"><div class="section-number">02</div><div class="section-title"><small>PLAYER MATCHUPS</small><h2>相性の数字から、打席の中身へ</h2></div></div>
+    <p>打者は相手投手ごとの打率、投手は相手打者ごとの被打率を確認できます。対戦ランキングでは打数と安打数を併記し、「配球を見る」から球種・コースの内訳に進めます。</p>
+    <div class="highlight">
+      <strong>例　小島大河選手 対 田中晴也投手</strong>
+      <div class="example"><div><strong>6打数</strong>対象の打数</div><div><strong>2安打</strong>直球とフォークで各1本</div><div><strong>.333</strong>収録試合での対戦打率</div></div>
+      <p class="note">対戦成績は収録試合の集計です。対戦が少ないときは、率と打数を合わせてご覧ください。</p>
+    </div>
+    <a class="action" href="https://lionscrown.weblike.jp/wordpress/players/?player=2025_lions_001">小島大河選手の対戦成績を見る ↗</a>
+  </section>
+  <section class="section" id="pitch">
+    <div class="section-heading"><div class="section-number">03</div><div class="section-title"><small>PITCH ANALYSIS</small><h2>同じ状況でも、配球は変わるか</h2></div></div>
+    <p>カウントや走者、投打の左右、捕手を指定し、選んだ条件で投球コースや結果を見比べられます。他球団の選手ページでは、ライオンズとの対戦を取り上げます。</p>
+    <div class="feature-grid">
+      <article class="feature"><h3>コースと選球眼</h3><p>捕手側から見たコース図で、ストライクゾーンの枠内・枠外を確認。スイング率とコンタクト率、見送りの判定を並べて見られます。</p></article>
+      <article class="feature"><h3>打席の組み立て</h3><p>直前の球種から次の球種へのつながりや、2ストライクから選んだ球種と結果を確認できます。</p></article>
+      <article class="feature"><h3>バッテリーごとの配球</h3><p>投手と捕手の組み合わせを絞り、カウントや走者状況ごとの球種の使い方を見比べられます。</p></article>
+      <article class="feature"><h3>投手の対球団成績</h3><p>被打率、防御率、勝敗、ホールド、セーブを球団別に確認できます。他球団投手では対西武の成績を掲載します。</p></article>
+    </div>
+    <a class="action" href="https://lionscrown.weblike.jp/wordpress/players/?opponent=2020_fighters_001">伊藤大海選手の対西武分析を見る ↗</a>
+  </section>
+  <section class="section" id="schedule">
+    <div class="section-heading"><div class="section-number">04</div><div class="section-title"><small>ROAD TO OPENING</small><h2>2027年3月1日の公開に向けて</h2></div></div>
+    <div class="date-box"><small>NEW SITE OPENING</small><strong>2027.03.01</strong><p>MONDAY / 公開予定</p></div>
+    <p>今回紹介したページは、現行のL-crownでご覧いただけます。新サイトの正式な提供内容やURLは、準備が整い次第、このプロジェクトページでお知らせします。</p>
+    <a class="action" href="./announcement.html">情報解禁 第2弾を見る →</a>
+  </section>
+  <section class="future"><small>L-CROWN / NEXT PROJECT</small><h2>次の一球を、<br>待つ時間まで楽しく。</h2><p>試合を見返し、対戦を調べる。<br>見つけた傾向を、次の観戦の楽しみに。</p><a class="action" href="./index.html#news">最新のお知らせを見る</a></section>
+</main>
+<footer><div class="footer-logo">L-crown</div><p>ライオンズを、もっと深く。データに、熱狂を。</p><p>独立した非公式ファンサイトです。球団・関係団体による運営・公認ではありません。</p><p class="copyright">© L-crown. All Rights Reserved.</p></footer><button id="topButton" type="button" aria-label="ページ上部へ戻る">↑</button><script>const topButton=document.getElementById('topButton');window.addEventListener('scroll',()=>topButton.classList.toggle('show',window.scrollY>400),{passive:true});topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));</script></body></html>
