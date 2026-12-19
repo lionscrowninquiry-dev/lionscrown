@@ -2,8 +2,8 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<link rel="icon" type="image/jpeg" href="./lc-icon.jpg">
-<link rel="apple-touch-icon" href="./lc-icon.jpg">
+
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="L-crown新サイト開設に関する詳細・補足。2027年3月1日公開予定。">
@@ -516,18 +516,16 @@ footer .copyright {
   }
 }
 </style>
+<link rel="icon" href="./lc-icon-4.png"><link rel="apple-touch-icon" href="./lc-icon-4.png">
+<link rel="stylesheet" href="./project.css">
 </head>
 
-<body>
+<body><a class="skip-home" href="#main">本文へスキップ</a>
 
 <!-- HEADER -->
-<header class="header">
-  <a href="./index" class="logo">
-    L-crown
-    <span>OFFICIAL PROJECT</span>
-  </a>
-  <a href="./index.html#news" class="header-link">プロジェクトトップへ</a>
-</header>
+<header class="mast"><div class="mast-inner">
+<a class="brandmark" href="./index.html"><img src="./lc-icon-4.png" alt=""><span>L-crown<small>NEXT PROJECT</small></span></a>
+<nav aria-label="情報解禁サイト"><a href="./index.html">トップ</a><a href="./nextproject.html" aria-current="page">開設概要</a><a href="./announcement.html">第2弾</a><a href="./announcement-3.html">第3弾</a><a href="./announcement-4.html">第4弾</a></nav></div></header>
 
 <!-- HERO -->
 <section class="hero" id="opening">
@@ -549,7 +547,7 @@ footer .copyright {
     <div class="release-date">
       <small>OPENING SCHEDULE</small>
       <strong>2027.03.01</strong>
-      <p>新サイト公開予定日（現時点での予定）</p>
+      <p>新サイト公開予定 / 日程・内容は変更の場合があります</p>
     </div>
   </div>
 </section>
@@ -565,7 +563,7 @@ footer .copyright {
   </div>
 </nav>
 
-<main>
+<main id="main">
 
 <!-- INTRO -->
 <div class="intro">
@@ -848,36 +846,4 @@ footer .copyright {
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-logo">L-crown</div>
-  <p>L-CROWN — NEXT PROJECT</p>
-  <p>ライオンズを、もっと深く。データに、熱狂を。</p>
-  <p class="copyright">
-    © L-crown. All Rights Reserved.
-  </p>
-</footer>
-
-<button id="topButton" aria-label="ページ上部へ戻る">↑</button>
-
-<script>
-/* ページ上部へ戻るボタン */
-const topButton = document.getElementById("topButton");
-
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 400) {
-    topButton.classList.add("show");
-  } else {
-    topButton.classList.remove("show");
-  }
-});
-
-topButton.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-});
-</script>
-
-</body>
-</html>
+<footer><div class="footer-logo">L-crown</div><p>ライオンズを、もっと深く。データに、熱狂を。</p><p>独立した非公式ファンサイトです。球団・関係団体による運営・公認ではありません。</p><p class="copyright">© L-crown. All Rights Reserved.</p></footer><button id="topButton" type="button" aria-label="ページ上部へ戻る">↑</button><script>const topButton=document.getElementById('topButton');window.addEventListener('scroll',()=>topButton.classList.toggle('show',window.scrollY>400),{passive:true});topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));</script></body></html>

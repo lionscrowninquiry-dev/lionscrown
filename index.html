@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="L-crown NEXT PROJECT。新サイト開設に向けた最新のお知らせ、準備状況、プロジェクト情報をお届けします。">
   <meta name="theme-color" content="#071a35">
-  <link rel="icon" type="image/jpeg" href="./lc-icon.jpg">
-  <link rel="apple-touch-icon" href="./lc-icon.jpg">
+  
+  
   <title>L-crown NEXT PROJECT | 新サイト開設プロジェクト</title>
   <style>
     :root {
@@ -34,161 +34,6 @@
       line-height: 1.8;
     }
     a { color: inherit; }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(7, 26, 53, .96);
-      border-bottom: 1px solid rgba(215, 182, 107, .28);
-      backdrop-filter: blur(12px);
-    }
-    .header-inner {
-      width: min(1160px, calc(100% - 40px));
-      min-height: 76px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: white;
-      text-decoration: none;
-      min-width: 0;
-    }
-    .brand img {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(240, 217, 155, .7);
-    }
-    .brand-name { display: block; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; letter-spacing: .04em; line-height: 1.2; }
-    .brand-sub { display: block; margin-top: 4px; color: #c6d2e2; font-size: .62rem; letter-spacing: .16em; }
-    .nav { display: flex; align-items: center; gap: 26px; }
-    .nav a {
-      color: #e8edf5;
-      font-size: .82rem;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: .04em;
-      transition: color .2s;
-    }
-    .nav a:hover { color: var(--gold-light); }
-    .menu-toggle {
-      display: none;
-      border: 1px solid rgba(255,255,255,.35);
-      color: white;
-      background: transparent;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font: inherit;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      color: white;
-      background:
-        radial-gradient(ellipse at 78% 20%, rgba(40, 105, 174, .34), transparent 42%),
-        radial-gradient(ellipse at 12% 90%, rgba(23, 101, 173, .22), transparent 38%),
-        linear-gradient(135deg, #06152d, #0b2850 58%, #071a35);
-      isolation: isolate;
-    }
-    .hero::before, .hero::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      border: 1px solid rgba(215, 182, 107, .18);
-      border-radius: 50%;
-      width: 520px;
-      height: 520px;
-      right: -150px;
-      top: -230px;
-    }
-    .hero::after { width: 680px; height: 680px; right: -230px; top: -300px; }
-    .hero-inner {
-      width: min(1160px, calc(100% - 40px));
-      min-height: 510px;
-      margin: auto;
-      padding: 86px 0 90px;
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 46px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--gold-light);
-      font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .2em;
-    }
-    .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
-    h1 {
-      margin: 22px 0 18px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.7rem, 6vw, 5.1rem);
-      line-height: 1.05;
-      letter-spacing: .015em;
-      font-weight: 700;
-    }
-    .hero-lead {
-      margin: 0;
-      color: #e5edf8;
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      font-weight: 600;
-      letter-spacing: .08em;
-    }
-    .hero-copy { max-width: 590px; margin: 22px 0 0; color: #b9c8da; font-size: .94rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 48px;
-      padding: 0 22px;
-      border-radius: 5px;
-      text-decoration: none;
-      font-size: .86rem;
-      font-weight: 800;
-      transition: transform .2s, background .2s;
-    }
-    .button:hover { transform: translateY(-2px); }
-    .button-gold { color: #15243a; background: linear-gradient(135deg, var(--gold-light), var(--gold)); }
-    .button-outline { color: white; border: 1px solid rgba(255,255,255,.45); }
-    .hero-logo-wrap { display: flex; justify-content: center; align-items: center; }
-    .hero-logo {
-      width: min(330px, 75%);
-      aspect-ratio: 1;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 5px solid rgba(215, 182, 107, .72);
-      box-shadow: 0 20px 70px rgba(0,0,0,.38), 0 0 0 14px rgba(255,255,255,.035);
-    }
-    .date-strip {
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-    }
-    .date-strip-inner {
-      width: min(1160px, calc(100% - 40px));
-      min-height: 92px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      text-align: center;
-    }
-    .date-label { color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .16em; }
-    .date-value { color: var(--navy); font-family: Georgia, serif; font-size: clamp(1.55rem, 3vw, 2.15rem); font-weight: 700; letter-spacing: .08em; }
-    .date-note { color: var(--muted); font-size: .75rem; }
-
     .section { width: min(1080px, calc(100% - 40px)); margin: auto; padding: 86px 0; }
     .section-heading { margin-bottom: 30px; }
     .section-kicker { color: var(--blue); font-size: .72rem; font-weight: 900; letter-spacing: .2em; }
@@ -267,33 +112,7 @@
     .detail-banner p { position: relative; margin: 0 auto 23px; max-width: 650px; color: #c8d6e8; font-size: .88rem; }
     .detail-banner .button { position: relative; }
 
-    .footer { padding: 38px 20px; color: #b8c5d6; background: #06152d; text-align: center; }
-    .footer-brand { color: white; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; letter-spacing: .08em; }
-    .footer p { margin: 8px 0 0; font-size: .72rem; }
-    .footer-small { margin-top: 18px !important; color: #8192a9; }
-
-    @media (max-width: 760px) {
-      .header-inner { min-height: 68px; }
-      .menu-toggle { display: inline-block; }
-      .nav {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
-        padding: 18px 22px 22px;
-        background: var(--navy);
-        border-top: 1px solid rgba(255,255,255,.12);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-      .nav.open { display: flex; }
-      .hero-inner { min-height: auto; padding: 65px 0 68px; grid-template-columns: 1fr; gap: 38px; }
-      .hero-logo-wrap { grid-row: 1; }
-      .hero-logo { width: min(220px, 58%); }
-      .hero-copy { font-size: .88rem; }
-      .date-strip-inner { min-height: 100px; flex-direction: column; gap: 0; padding: 15px 0; }
+    @media(max-width:760px){
       .section, .project-inner { padding: 62px 0; }
       .news-card { grid-template-columns: 1fr 20px; gap: 8px 12px; padding: 18px; }
       .news-date { grid-column: 1; }
@@ -303,56 +122,25 @@
       .project-card { min-height: auto; }
     }
   </style>
+<link rel="icon" href="./lc-icon-4.png"><link rel="apple-touch-icon" href="./lc-icon-4.png">
+<link rel="stylesheet" href="./project.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./index.html" aria-label="L-crown NEXT PROJECT トップ">
-        <img src="./lc-icon.jpg" alt="L-crown アイコン">
-        <span>
-          <span class="brand-name">L-crown</span>
-          <span class="brand-sub">NEXT PROJECT</span>
-        </span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav">MENU</button>
-      <nav class="nav" id="siteNav" aria-label="メインナビゲーション">
-        <a href="#news">NEWS</a>
-        <a href="./announcement-4.html">新情報</a>
-        <a href="#project">PROJECT</a>
-      </nav>
-    </div>
-  </header>
+<body class="home"><a class="skip-home" href="#main">本文へスキップ</a>
+  <header class="mast"><div class="mast-inner">
+<a class="brandmark" href="./index.html"><img src="./lc-icon-4.png" alt=""><span>L-crown<small>NEXT PROJECT</small></span></a>
+<nav aria-label="情報解禁サイト"><a href="./index.html" aria-current="page">トップ</a><a href="./nextproject.html">開設概要</a><a href="./announcement.html">第2弾</a><a href="./announcement-3.html">第3弾</a><a href="./announcement-4.html">第4弾</a></nav></div></header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-content">
-          <span class="eyebrow">L-crown / NEXT PROJECT</span>
-          <h1>新たな<br>L-crownへ。</h1>
-          <p class="hero-lead">ライオンズを、もっと深く。<br>データに、熱狂を。</p>
-          <p class="hero-copy">
-            L-crownは、新たなサイトの開設に向けて準備を進めています。
-            ここでは、新サイトに関する最新情報や制作の進捗をお知らせします。
-          </p>
-          <div class="hero-actions">
-            <a class="button button-gold" href="./announcement-4.html">情報解禁 第4弾を見る</a>
-            <a class="button button-outline" href="./nextproject.html">プロジェクト詳細</a>
-          </div>
-        </div>
-        <div class="hero-logo-wrap">
-          <img class="hero-logo" src="./lc-icon.jpg" alt="L-crown ロゴ">
-        </div>
-      </div>
-    </section>
-
-    <section class="date-strip" id="schedule">
-      <div class="date-strip-inner">
-        <div class="date-label">NEW SITE OPENING</div>
-        <div class="date-value">2027.03.01</div>
-        <div class="date-note">※公開予定日</div>
-      </div>
-    </section>
-
+<section class="hero" id="opening"><div class="hero-content">
+<div class="eyebrow">L-crown — NEXT PROJECT</div>
+<h1>新たな<br>L-crownへ。</h1>
+<div class="hero-catch">ライオンズを、もっと深く。<br>データに、熱狂を。</div>
+<p class="hero-description">L-crownは、新たなサイトの開設に向けて準備を進めています。<br>ここでは、新サイトに関する最新情報や制作の進捗をお知らせします。</p>
+<div class="hero-actions"><a class="button button-gold" href="./announcement-4.html">情報解禁 第4弾を見る</a><a class="button button-outline" href="./nextproject.html">プロジェクト詳細</a></div>
+<div class="release-date" id="schedule"><small>OPENING SCHEDULE</small><strong>2027.03.01</strong><p>新サイト公開予定 / 日程・内容は変更の場合があります</p></div>
+  </div>
+</section>
+<nav class="page-nav" aria-label="このページの内容"><div class="page-nav-inner"><a href="#news">最新のお知らせ</a><a href="#project">プロジェクト概要</a></div></nav>
+<main id="main">
     <section class="section" id="news">
       <div class="section-heading">
         <div class="section-kicker">LATEST INFORMATION</div>
@@ -400,13 +188,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="footer-brand">L-crown</div>
-    <p>NEXT PROJECT</p>
-    <p class="footer-small">本ページはL-crown新サイト開設プロジェクトに関する情報発信専用ページです。<br>新サイトのページとは異なります。</p>
-    <p class="footer-small">© L-crown NEXT PROJECT</p>
-  </footer>
 
   <script>
     const newsList = document.getElementById("newsList");
@@ -464,18 +245,5 @@
         newsList.innerHTML = '<div class="news-error">お知らせを読み込めませんでした。notices.json が index.html と同じ階層にあるか確認してください。</div>';
       });
 
-    const menuToggle = document.getElementById("menuToggle");
-    const siteNav = document.getElementById("siteNav");
-    menuToggle.addEventListener("click", () => {
-      const opened = siteNav.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(opened));
-    });
-    siteNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        siteNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  </script>
-</body>
-</html>
+</script>
+<footer><div class="footer-logo">L-crown</div><p>ライオンズを、もっと深く。データに、熱狂を。</p><p>独立した非公式ファンサイトです。球団・関係団体による運営・公認ではありません。</p><p class="copyright">© L-crown. All Rights Reserved.</p></footer><button id="topButton" type="button" aria-label="ページ上部へ戻る">↑</button><script>const topButton=document.getElementById('topButton');window.addEventListener('scroll',()=>topButton.classList.toggle('show',window.scrollY>400),{passive:true});topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));</script></body></html>

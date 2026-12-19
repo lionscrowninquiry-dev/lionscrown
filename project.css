@@ -1,0 +1,254 @@
+:root {
+  --navy: #071a35;
+  --navy2: #102b50;
+  --blue: #2466ad;
+  --light-blue: #eaf2fa;
+  --white: #ffffff;
+  --text: #202c3b;
+  --gray: #718096;
+  --line: #dce4ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #f7f9fc;
+  font-family:
+    "Noto Sans JP",
+    "Yu Gothic",
+    "Meiryo",
+    sans-serif;
+  line-height: 1.9;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero {
+  min-height: 540px;
+  padding: 100px 20px 90px;
+  background:
+    radial-gradient(circle at 80% 20%, #204b7c 0%, transparent 38%),
+    linear-gradient(135deg, #071a35, #102e54 65%, #071a35);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "L";
+  position: absolute;
+  right: -30px;
+  bottom: -180px;
+  font-size: 580px;
+  font-weight: 900;
+  color: rgba(255,255,255,.025);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #a9c9ec;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 65px);
+  line-height: 1.3;
+  letter-spacing: 2px;
+  margin: 35px 0 15px;
+}
+
+.hero-catch {
+  font-size: clamp(15px, 2.5vw, 22px);
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+.hero-description {
+  margin: 30px auto;
+  color: #d4e0ed;
+  font-size: 14px;
+  max-width: 620px;
+}
+
+.release-date {
+  margin: 45px auto 0;
+  padding: 20px;
+  max-width: 360px;
+  border-top: 1px solid rgba(255,255,255,.35);
+  border-bottom: 1px solid rgba(255,255,255,.35);
+}
+
+.release-date small {
+  display: block;
+  color: #b9d2ed;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.release-date strong {
+  display: block;
+  font-size: clamp(32px, 5vw, 43px);
+  letter-spacing: 3px;
+  line-height: 1.5;
+}
+
+.release-date p {
+  font-size: 11px;
+  color: #c5d8ec;
+  margin: 0;
+}
+
+/* NAVIGATION */
+
+.page-nav {
+  background: white;
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-nav-inner {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.page-nav a {
+  font-size: 12px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  transition: .2s;
+}
+
+.page-nav a:hover {
+  color: white;
+  background: var(--navy);
+}
+
+/* FOOTER */
+
+footer {
+  background: #06152b;
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.footer-logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+footer p {
+  font-size: 10px;
+  color: #a8bad0;
+  letter-spacing: 1px;
+}
+
+footer .copyright {
+  margin-top: 30px;
+  color: #74879e;
+}
+
+/* TOP BUTTON */
+
+#topButton {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+  z-index: 50;
+}
+
+#topButton.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+html{scroll-padding-top:115px}
+.mast{position:sticky;top:0;z-index:200;background:#071a35;color:white;border-bottom:1px solid #d7b66b66}
+.mast-inner,.brandmark,.mast nav{display:flex;align-items:center}
+.mast-inner{max-width:1120px;margin:auto;padding:0 24px;justify-content:space-between;min-height:72px}
+.brandmark{gap:11px;font:bold 23px/1.1 Georgia,serif}
+.brandmark img{width:48px;height:48px;border-radius:10px}
+.brandmark small{display:block;color:#e9ca88;font:700 9px/1.6 sans-serif;letter-spacing:2px}
+.mast nav{gap:26px}
+.mast nav a{font-size:13px;font-weight:bold;padding:12px 0;border-bottom:2px solid transparent}
+.mast nav a:is(:hover,[aria-current]){border-color:#e8c378;color:#ffdf9e}
+.hero{padding:68px 18px 56px;min-height:0}
+.hero h1{font-size:clamp(27px,6.6vw,60px);letter-spacing:.02em;font-weight:900;margin:24px auto 18px;text-wrap:balance}
+.hero .eyebrow{color:#f0d99b;letter-spacing:.22em;font-size:clamp(10px,2.5vw,12px)}
+.hero-description{margin:18px auto;max-width:570px;text-wrap:pretty}
+.release-date{margin-top:30px;padding:14px}
+.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:25px}
+.button,.action,.future .action{display:inline-block;padding:12px 22px;border-radius:6px;font-size:14px;font-weight:bold;background:#2466ad;color:white}
+.button-gold,.future .action{background:#f0d99b;color:#071a35}
+.button-outline{background:transparent;color:white;border:1px solid #ffffff88}
+.button:hover,.action:hover{filter:brightness(1.1)}
+.page-nav a{border-radius:6px;font-size:13px;padding:8px 14px}
+.section-kicker,.section-title small,.intro-label{color:#2466ad;letter-spacing:.18em}
+main .section-number,.project-number{color:#2466ad}
+main .news-card,main .project-card,main .section[id]:not(#news){border-radius:12px}
+.home .section,.home .project-inner{max-width:900px;padding:60px 0}
+.home h2.section-title{font-size:clamp(21px,4vw,30px)}
+.home .section-heading{text-align:center}
+.skip-home{position:fixed;left:-999px;z-index:300}
+.skip-home:focus{left:10px;background:white;padding:10px}
+@media(max-width:700px){
+.mast-inner{flex-direction:column;padding:7px 12px 0}
+.brandmark{font-size:19px}
+.brandmark img{width:40px;height:40px}
+.mast nav{width:100%;max-width:430px;justify-content:space-between;gap:0}
+.mast nav a{padding:7px 2px;font-size:12px}
+.hero{padding:46px 15px 38px}
+.hero::before{font-size:350px;bottom:-100px}
+.hero-catch{letter-spacing:.05em}
+.hero-description{font-size:13px}
+.hero-actions{gap:8px}
+.hero-actions a{font-size:12px;padding:10px}
+.page-nav{padding:16px 10px}
+.page-nav-inner{display:grid;grid-template-columns:repeat(2,1fr);text-align:center;gap:7px}
+.page-nav a{font-size:12px;padding:8px 2px}
+.page-nav a:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.hero-description{text-wrap:balance}
